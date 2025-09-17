@@ -38,6 +38,16 @@ def main():
         i, j = map(int, input().split())
         i -= 1
         j -= 1
+        if i < 0 or i >= 3 or j < 0 or j >= 3:
+    print("Error: i和j必须在1-3之间！请重新输入")
+    turn = not turn  # 重置回合（避免因错误输入跳过当前玩家）
+    n -= 1  # 重置循环计数（避免消耗一次落子机会）
+    continue
+        if game[i][j] != ' ':
+    print("Error: 该单元格已被占用！请重新输入")
+    turn = not turn
+    n -= 1
+    continue
         if not turn:
             game[i][j] = 'X'
         else:
